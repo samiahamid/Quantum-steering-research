@@ -1,0 +1,92 @@
+Clear["Global`*"]
+
+(* ================= PARAMETERS ================= *)
+k = 1;
+\[Kappa] = 0.01;
+
+(* fixed squeezing *)
+r1 = 0.30;
+
+(* varying r2 *)
+r2a = 0.40;
+r2b = 0.50;
+r2c = 0.60;
+
+(* ================= SQUEEZED PARAMETERS ================= *)
+m1 = Sinh[r1]^2 + 1/2;
+n1 = Sinh[r1] * Cosh[r1];
+
+m2a = Sinh[r2a]^2 + 1/2;
+n2a = Sinh[r2a] * Cosh[r2a];
+
+m2b = Sinh[r2b]^2 + 1/2;
+n2b = Sinh[r2b] * Cosh[r2b];
+
+m2c = Sinh[r2c]^2 + 1/2;
+n2c = Sinh[r2c] * Cosh[r2c];
+
+(* ================= CASE 1 ========================= *)
+d1a[t_] := 1/2 (m1 + m2a - 1 + (m1 - m2a) Cos[2 k t]) Exp[-2 \[Kappa] t];
+d2a[t_] := 1/2 (m1 + m2a - 1 + (m2a - m1) Cos[2 k t]) Exp[-2 \[Kappa] t];
+
+d11a[t_] := -(1/4) (n1 (1 + Exp[2 I k t])^2 + n2a (-1 + Exp[2 I k t])^2) * Exp[-2 (I k + \[Kappa]) t];
+d22a[t_] := -(1/4) (n1 (-1 + Exp[2 I k t])^2 + n2a (1 + Exp[2 I k t])^2) * Exp[-2 (I k + \[Kappa]) t];
+d3a[t_] := -(1/4) (n1 + n2a) (-1 + Exp[4 I k t]) * Exp[-2 (I k + \[Kappa]) t];
+d12a[t_] := -(I/2) (m1 - m2a) Sin[2 k t] * Exp[-2 \[Kappa] t];
+
+Aa[t_] := {{d1a[t] + 1/2, -d11a[t]}, {-Conjugate[d11a[t]], d1a[t] + 1/2}};
+
+\[Sigma]a[t_] := {
+  {d1a[t] + 1/2, -d11a[t], d12a[t], -d3a[t]},
+  {-Conjugate[d11a[t]], d1a[t] + 1/2, -Conjugate[d3a[t]], Conjugate[d12a[t]]},
+  {Conjugate[d12a[t]], -d3a[t], d2a[t] + 1/2, -d22a[t]},
+  {-Conjugate[d3a[t]], d12a[t], -Conjugate[d22a[t]], d2a[t] + 1/2}
+};
+
+S1[t_] := Max[0, Re[1/2 Log2[Abs[Det[Aa[t]] / (4 Det[\[Sigma]a[t]])]]]];
+
+(* ================= CASE 2 ========================= *)
+d1b[t_] := 1/2 (m1 + m2b - 1 + (m1 - m2b) Cos[2 k t]) Exp[-2 \[Kappa] t];
+d2b[t_] := 1/2 (m1 + m2b - 1 + (m2b - m1) Cos[2 k t]) Exp[-2 \[Kappa] t];
+
+d11b[t_] := -(1/4) (n1 (1 + Exp[2 I k t])^2 + n2b (-1 + Exp[2 I k t])^2) * Exp[-2 (I k + \[Kappa]) t];
+d22b[t_] := -(1/4) (n1 (-1 + Exp[2 I k t])^2 + n2b (1 + Exp[2 I k t])^2) * Exp[-2 (I k + \[Kappa]) t];
+d3b[t_] := -(1/4) (n1 + n2b) (-1 + Exp[4 I k t]) * Exp[-2 (I k + \[Kappa]) t];
+d12b[t_] := -(I/2) (m1 - m2b) Sin[2 k t] * Exp[-2 \[Kappa] t];
+
+Ab[t_] := {{d1b[t] + 1/2, -d11b[t]}, {-Conjugate[d11b[t]], d1b[t] + 1/2}};
+
+\[Sigma]b[t_] := {
+  {d1b[t] + 1/2, -d11b[t], d12b[t], -d3b[t]},
+  {-Conjugate[d11b[t]], d1b[t] + 1/2, -Conjugate[d3b[t]], Conjugate[d12b[t]]},
+  {Conjugate[d12b[t]], -d3b[t], d2b[t] + 1/2, -d22b[t]},
+  {-Conjugate[d3b[t]], d12b[t], -Conjugate[d22b[t]], d2b[t] + 1/2}
+};
+
+S2[t_] := Max[0, Re[1/2 Log2[Abs[Det[Ab[t]] / (4 Det[\[Sigma]b[t]])]]]];
+
+(* ================= CASE 3 ========================= *)
+d1c[t_] := 1/2 (m1 + m2c - 1 + (m1 - m2c) Cos[2 k t]) Exp[-2 \[Kappa] t];
+d2c[t_] := 1/2 (m1 + m2c - 1 + (m2c - m1) Cos[2 k t]) Exp[-2 \[Kappa] t];
+
+d11c[t_] := -(1/4) (n1 (1 + Exp[2 I k t])^2 + n2c (-1 + Exp[2 I k t])^2) * Exp[-2 (I k + \[Kappa]) t];
+d22c[t_] := -(1/4) (n1 (-1 + Exp[2 I k t])^2 + n2c (1 + Exp[2 I k t])^2) * Exp[-2 (I k + \[Kappa]) t];
+d3c[t_] := -(1/4) (n1 + n2c) (-1 + Exp[4 I k t]) * Exp[-2 (I k + \[Kappa]) t];
+d12c[t_] := -(I/2) (m1 - m2c) Sin[2 k t] * Exp[-2 \[Kappa] t];
+
+Ac[t_] := {{d1c[t] + 1/2, -d11c[t]}, {-Conjugate[d11c[t]], d1c[t] + 1/2}};
+
+\[Sigma]c[t_] := {
+  {d1c[t] + 1/2, -d11c[t], d12c[t], -d3c[t]},
+  {-Conjugate[d11c[t]], d1c[t] + 1/2, -Conjugate[d3c[t]], Conjugate[d12c[t]]},
+  {Conjugate[d12c[t]], -d3c[t], d2c[t] + 1/2, -d22c[t]},
+  {-Conjugate[d3c[t]], d12c[t], -Conjugate[d22c[t]], d2c[t] + 1/2}
+};
+
+S3[t_] := Max[0, Re[1/2 Log2[Abs[Det[Ac[t]] / (4 Det[\[Sigma]c[t]])]]]];
+
+(* ================= FINAL PLOT ================= *)
+Plot[{S1[t], S2[t], S3[t]}, {t, 0, 10}, PlotRange -> All,
+  AxesLabel -> {Style["k t", 14], Style["S(A\[RightArrow]B)", 14]},
+  PlotStyle -> {Blue, {Red, Dashed}, {Green, Dotted}},
+  PlotLegends -> {"\[CapitalDelta]r = 0.10", "\[CapitalDelta]r = 0.20", "\[CapitalDelta]r = 0.30"}, ImageSize -> 500]
