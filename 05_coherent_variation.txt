@@ -1,0 +1,36 @@
+Clear["Global`*"]
+
+(* Parameters *)
+\[Kappa] = 0.01;
+\[Phi] = 0;
+k = 1;
+r = 0.6;
+
+(* Fixed squeezed state *)
+m1 = Sinh[r]^2 + 1/2;
+n1 = Sinh[r] * Cosh[r];
+
+(* Coherent amplitudes *)
+\[Alpha]1 = 0.2;
+\[Alpha]2 = 0.3;
+\[Alpha]3 = 0.4;
+
+m21 = \[Alpha]1^2 + 1/2;
+m22 = \[Alpha]2^2 + 1/2;
+m23 = \[Alpha]3^2 + 1/2;
+
+n21 = \[Alpha]1^2;
+n22 = \[Alpha]2^2;
+n23 = \[Alpha]3^2;
+
+(* Simple steering functions *)
+S1[t_] := Abs[(m1 - m21) n1 Sin[2 k t]^2 * Exp[-2 \[Kappa] t]];
+S2[t_] := Abs[(m1 - m22) n1 Sin[2 k t]^2 * Exp[-2 \[Kappa] t]];
+S3[t_] := Abs[(m1 - m23) n1 Sin[2 k t]^2 * Exp[-2 \[Kappa] t]];
+
+(* Plot *)
+Plot[{S1[t], S2[t], S3[t]}, {t, 0, 10},
+  PlotStyle -> {{Green, Dotted, Thick}, {Red, Dashed, Thick}, {Blue, Thick}},
+  PlotLegends -> {"\[Alpha] = 0.2", "\[Alpha] = 0.3", "\[Alpha] = 0.4"}, Frame -> True,
+  FrameLabel -> {"\[Kappa] t", "S(A\[RightArrow]B)"}, PlotRange -> All, ImageSize -> Large]
+  
